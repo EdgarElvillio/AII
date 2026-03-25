@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khusus Buat Aii ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffb1c1;
+            --envelope-body: #ff8fa3;
+            --envelope-flap: #ff6b8a;
+            --bg: #fdf2f4;
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            cursor: cell;
+        }
+
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            position: relative;
+            text-align: center;
+            width: 100%;
+        }
+
+        .envelope-wrapper {
+            background-color: transparent;
+            height: 200px;
+            width: 300px;
+            position: relative;
+            display: inline-flex;
+            justify-content: center;
+            z-index: 10;
+            cursor: pointer;
+            perspective: 1000px;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background-color: var(--envelope-body);
+            box-shadow: 0 15px 35px rgba(255, 143, 163, 0.3);
+            border-radius: 0 0 5px 5px;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 5;
+            border-top: 105px solid var(--envelope-flap);
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            transform-origin: top;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 4;
+            border-left: 150px solid var(--envelope-body);
+            border-bottom: 100px solid transparent;
+            border-top: 100px solid transparent;
+        }
+
+        .letter {
+            position: absolute;
+            left: 5%;
+            bottom: 10px;
+            width: 90%;
+            height: 85%;
+            background: white;
+            transition: all 0.6s ease-in-out;
+            padding: 15px;
+            box-sizing: border-box;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+            border-radius: 5px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+        }
+
+        .text {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .text strong {
+            font-family: 'Satisfy', cursive;
+            font-size: 18px;
+            color: #cc445a;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .heart-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: #ff4d6d;
+            z-index: 15;
+            transform: translate(-50%, -20%) rotate(45deg);
+            transition: all 0.5s ease-in-out;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .heart-btn:before, .heart-btn:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff4d6d;
+            border-radius: 50%;
+        }
+
+        .heart-btn:before { top: -15px; left: 0; }
+        .heart-btn:after { left: -15px; top: 0; }
+
+        /* OPEN STATE */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.open .letter {
+            transform: translateY(-145px);
+            opacity: 1;
+            z-index: 3;
+            transition-delay: 0.3s;
+        }
+
+        .envelope-wrapper.open .heart-btn {
+            opacity: 0;
+            transform: translate(-50%, -20%) rotate(45deg) scale(0);
+        }
+
+        .instruction {
+            margin-top: 50px;
+            font-size: 16px;
+            color: #ff8fa3;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* MOBILE CSS */
+        @media screen and (max-width: 480px) {
+            .envelope-wrapper { transform: scale(0.85); }
+            .envelope-wrapper.open .letter { transform: translateY(-120px); }
+            .text { font-size: 11px; }
+            .instruction { font-size: 14px; margin-top: 30px; }
+        }
+
+        .confetti {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="heart-rain"></div>
+
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="letter">
+                    <div class="text">
+                        <strong>Dear Aii, 🥰</strong>
+                        <p id="typewriter-text"></p>
+                        <div style="text-align: center; font-size: 20px;">❤️</div>
+                    </div>
+                </div>
+            </div>
+            <div class="heart-btn"></div>
+        </div>
+        <h1 class="instruction">Klik Hati Ini Khusus Buat Aii</h1>
+        
+        <audio id="romanticSong" loop>
+            <source src="https://github.com/EdgarElvillio/song/raw/refs/heads/main/Penjaga%20Hati%20-%20Nadhif%20Basalamah%20%23penjagahati%20%23shorts%20%23liriklagu.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        const envelope = document.querySelector('.envelope-wrapper');
+        const music = document.getElementById('romanticSong');
+        const typewriterElement = document.getElementById('typewriter-text');
+        const messageHTML = "Kan ku arungi tujuh laut samudra... hanya untuk bersamamu, Aii. Makasih ya udah hadir di hidupku dan jadi satu-satunya penjaga hatiku. I love you so much! ✨";
+
+        let isTypewriting = false;
+
+        function createHeartRain() {
+            const heartRainContainer = document.querySelector('.heart-rain');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('confetti');
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                heart.style.opacity = Math.random() * 0.4 + 0.1;
+                heart.style.animation = `confetti-fall ${Math.random() * 5 + 5}s linear infinite`;
+                heartRainContainer.appendChild(heart);
+            }
+        }
+
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                typewriterElement.innerHTML += text.charAt(i);
+                setTimeout(() => typeWriter(text, i + 1), 50);
+            }
+        }
+
+        envelope.addEventListener('click', () => {
+            envelope.classList.toggle('open');
+            if (envelope.classList.contains('open')) {
+                music.play().catch(() => {
+                    console.log("Musik butuh interaksi user untuk mulai.");
+                });
+                if (!isTypewriting && typewriterElement.innerHTML === "") {
+                    isTypewriting = true;
+                    setTimeout(() => typeWriter(messageHTML, 0), 800);
+                }
+            } else {
+                music.pause();
+            }
+        });
+
+        createHeartRain();
+    </script>
+</body>
+</html>
